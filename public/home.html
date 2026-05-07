@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healing Path Counseling Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5d7b8a;
+            --secondary: #e8b4b8;
+            --accent: #a49393;
+            --light: #f9f5f0;
+            --dark: #2d3748;
+            --success: #4a8b5e;
+            --soft-blue: #e1f0f7;
+            --soft-pink: #fce8eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--soft-blue);
+            background-image: radial-gradient(circle at 10% 20%, var(--soft-pink) 0%, var(--soft-blue) 90%);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(93, 123, 138, 0.9), rgba(93, 123, 138, 0.95));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(93, 123, 138, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        #userInfo {
+            background-color: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 50px;
+            margin-top: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        #userInfo div {
+            margin: 5px 0;
+        }
+
+        .quick-links {
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .quick-link {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 18px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(93, 123, 138, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 250px;
+        }
+
+        .quick-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(93, 123, 138, 0.4);
+        }
+
+        .quick-link i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        #logout {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto;
+            width: fit-content;
+        }
+
+        #logout:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 8% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            animation: modalFadeIn 0.4s ease-out;
+            position: relative;
+            border: 1px solid rgba(232, 180, 184, 0.3);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--accent);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: var(--primary);
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .modal-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: rgba(232, 180, 184, 0.05);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(232, 180, 184, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(93, 123, 138, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(93, 123, 138, 0.4);
+        }
+
+        /* Confirmation Message */
+        .message-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--success);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            z-index: 1000;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+            animation: modalFadeIn 0.4s ease-out;
+        }
+
+        .message-popup p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .message-popup button {
+            background-color: white;
+            color: var(--success);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .message-popup button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            border: 4px solid rgba(232, 180, 184, 0.2);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 25px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #d9534f;
+            margin: 15px 0;
+            display: none;
+            text-align: center;
+            padding: 10px;
+            background-color: rgba(217, 83, 79, 0.1);
+            border-radius: 5px;
+            border-left: 4px solid #d9534f;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .quick-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quick-link {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .modal-content {
+                margin: 15% auto;
+                padding: 20px;
+            }
+        }
+
+        /* Therapist Contact Section */
+        .therapist-contact {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .therapist-contact h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .therapist-contact p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .therapist-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .therapist-contact a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome to Healing Path Counseling</h1>
+            <div id="userInfo"></div>
+        </header>
+        
+        <div class="quick-links">
+            <a href="#" id="bookAppointment" class="quick-link">
+                <i class="fas fa-calendar-check"></i> Book an Appointment
+         <!-- Quick Links -->
+        <a href="#" id="upcomingSessionsLink" class="quick-link">
+        <i class="fas fa-clock"></i> Upcoming Sessions
+        </a>
+
+        <!-- Container for displaying upcoming sessions -->
+        <div id="upcomingSessionsContainer" style="margin-top: 20px;"></div>
+
+
+            <a href="#" id="contactTherapistLink" class="quick-link">
+            <i class="fas fa-user-md"></i> Contact Therapist
+            </a>
+        </div>
+
+        <div id="therapistContact" class="therapist-contact" style="display:none; margin-top: 15px;">
+         <h2>Your Trusted Therapist</h2>
+        <p><strong>Ms Euginia Maundla</strong></p>
+        <p><i class="fas fa-phone"></i> 065 880 0153 / 011 897 3205</p>
+        <p><i class="fas fa-envelope"></i> <a href="mailto:sitholematimu259@icloud.com">sitholematimu259@icloud.com</a></p>
+        </div>
+
+        <button id="logout" style="display: none;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+    <!-- Appointment Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Schedule Your Healing Session</h2>
+            <form id="appointmentForm">
+               <div class="form-group">
+                    <label for="appointmentType">Service Avaliable:</label>
+                    <select id="appointmentType" required>
+                        <option value="">Select a service</option>
+                        <option value="Individual Counseling">Individual Counseling</option>
+                        <option value="Couple Counseling">Couple Counseling</option>
+                        <option value="Family Counseling">Family Counseling</option>
+                        <option value="Group Counseling">Group Counseling</option>
+                        <option value="Stress Management">Stress Management</option>
+                        <option value="Anger Management">Anger Management</option>
+                        <option value="Anxiety Management">Anxiety Management</option>
+                        <option value="Trauma Counseling">Trauma Counseling</option>
+                        <option value="PTSD Management">Post-traumatic Stress Disorder (PTSD) Management</option>
+                        <option value="Pre-Marriage Counseling">Pre-Marriage Counseling</option>
+                        <option value="Post-Marriage Counseling">Post-Marriage Counseling</option>
+                        <option value="Parental Planning">Parental Planning</option>
+                        <option value="Parenting Skills">Parenting Skills</option>
+                        <option value="Divorce Mediation">Divorce Mediation</option>
+                        <option value="Play Therapy">Play Therapy</option>
+                        <option value="Grief Counseling">Grief and Bereavement Counseling</option>
+                        <option value="HIV/AIDS Support">HIV/AIDS Management Support</option>
+                        <option value="TB Support">TB Management Support</option>
+                        <option value="Substance Abuse Referrals">Substance Abuse and Rehab Center Referrals</option>
+                        <option value="Gender-Based Violence Support">Gender-Based Violence Support</option>
+                        <option value="Employee Wellness Programs">Employee Wellness Programs</option>
+                        <option value="Behavioral Modification (Adults)">Behavioral Modification for Adults</option>
+                        <option value="Behavioral Modification (Children)">Behavioral Modification for Children</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="appointmentDate"><i class="fas fa-calendar-day"></i> Preferred Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="appointmentTime"><i class="fas fa-clock"></i> Preferred Time</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="appointmentNotes"><i class="fas fa-edit"></i> Anything we should know?</label>
+                    <textarea id="appointmentNotes" rows="3" placeholder="Share any concerns or specific needs..."></textarea>
+                </div>
+                
+                <div id="loadingSpinner" class="spinner"></div>
+                <div id="errorMessage" class="error-message"></div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Book My Session
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Message -->
+    <div id="confirmationMessage" class="message-popup">
+        <p><i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: 15px;"></i></p>
+        <p>Your healing journey begins now!</p>
+        <p>We've scheduled your session and notified your therapist.</p>
+        <button id="closeConfirmation">Continue</button>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <!-- Firebase SDKs (Compat Version) -->
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-functions-compat.js"></script>
+
+<script>
+  // Initialize Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyD7fp0BvVvXR-vzdgcI3cC1Iu2f7l6om58",
+    authDomain: "mokhongelologin.firebaseapp.com",
+    projectId: "mokhongelologin",
+    storageBucket: "mokhongelologin.appspot.com",
+    messagingSenderId: "1050750406409",
+    appId: "1:1050750406409:web:2886e7a9eda02a85c20dd8"
+  };
+
+  const app = firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const functions = firebase.functions();
+
+  // DOM Elements
+  const userInfoDiv = document.getElementById('userInfo');
+  const logoutBtn = document.getElementById('logout');
+  const bookAppointmentBtn = document.getElementById('bookAppointment');
+  const modal = document.getElementById('appointmentModal');
+  const closeBtn = document.querySelector('.close');
+  const appointmentForm = document.getElementById('appointmentForm');
+  const confirmationMsg = document.getElementById('confirmationMessage');
+  const closeConfirmation = document.getElementById('closeConfirmation');
+  const loadingSpinner = document.getElementById('loadingSpinner');
+  const errorMessage = document.getElementById('errorMessage');
+  const upcomingLink = document.getElementById('upcomingSessionsLink');
+  const upcomingContainer = document.getElementById('upcomingSessionsContainer');
+
+  // Check auth state
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      logoutBtn.style.display = 'block';
+
+      db.collection("users").doc(user.uid).get()
+        .then((doc) => {
+          if (doc.exists) {
+            const userData = doc.data();
+            userInfoDiv.innerHTML = `
+              <div>Welcome, ${userData.firstName} ${userData.lastName}</div>
+              <div>Email: ${user.email}</div>
+            `;
+          }
+        })
+        .catch((error) => {
+          console.error("Error getting user document:", error);
+        });
+    } else {
+      window.location.href = 'login.html';
+    }
+  });
+
+  // Logout
+  logoutBtn.addEventListener('click', () => {
+    auth.signOut()
+      .then(() => {
+        window.location.href = 'login.html';
+      })
+      .catch((error) => {
+        console.error('Logout error:', error);
+      });
+  });
+
+  // Open modal
+  bookAppointmentBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    modal.style.display = 'block';
+    document.getElementById('appointmentDate').min = new Date().toISOString().split('T')[0];
+  });
+
+  // Close modal
+  closeBtn.addEventListener('click', function () {
+    modal.style.display = 'none';
+    errorMessage.style.display = 'none';
+  });
+
+  window.addEventListener('click', function (e) {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+      errorMessage.style.display = 'none';
+    }
+  });
+
+  // Close confirmation
+  closeConfirmation.addEventListener('click', function () {
+    confirmationMsg.style.display = 'none';
+  });
+
+  // Handle form submit
+  appointmentForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const type = document.getElementById('appointmentType').value;
+    const date = document.getElementById('appointmentDate').value;
+    const time = document.getElementById('appointmentTime').value;
+    const notes = document.getElementById('appointmentNotes').value;
+
+    const submitBtn = document.querySelector('.submit-btn');
+    submitBtn.disabled = true;
+    loadingSpinner.style.display = 'block';
+    errorMessage.style.display = 'none';
+
+    try {
+      const user = auth.currentUser;
+      if (!user) throw new Error("User not logged in");
+
+      const userDoc = await db.collection("users").doc(user.uid).get();
+      const userData = userDoc.data();
+
+      const appointmentData = {
+        type,
+        date,
+        time,
+        notes: notes || 'None',
+        userId: user.uid,
+        userName: `${userData.firstName} ${userData.lastName}`,
+        userEmail: user.email,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        status: "pending"
+      };
+
+      const appointmentRef = await db.collection("appointments").add(appointmentData);
+
+      const sendEmail = functions.httpsCallable('sendAppointmentEmail');
+      await sendEmail({
+        toEmail: "sitholematimu259@icloud.com",
+        subject: `New Appointment Booking - ${userData.firstName} ${userData.lastName}`,
+        message: `
+          <h2>New Appointment Request</h2>
+          <p><strong>Client:</strong> ${userData.firstName} ${userData.lastName}</p>
+          <p><strong>Email:</strong> ${user.email}</p>
+          <p><strong>Service:</strong> ${type}</p>
+          <p><strong>Date:</strong> ${date}</p>
+          <p><strong>Time:</strong> ${time}</p>
+          <p><strong>Notes:</strong> ${notes || 'None'}</p>
+          <br/>
+          <p><strong>Response:</strong></p>
+          <a href="https://mokhongelologin.web.app/respond.html?appointmentId=${appointmentRef.id}&action=accept"
+            style="background:#4CAF50;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">✅ Accept</a>
+          &nbsp;
+          <a href="https://mokhongelologin.web.app/respond.html?appointmentId=${appointmentRef.id}&action=decline"
+            style="background:#f44336;color:white;padding:10px 15px;text-decoration:none;border-radius:5px;">❌ Decline</a>
+          <br/><br/>
+          <p>You can also log in to your dashboard to manage this appointment.</p>
+        `,
+        appointmentId: appointmentRef.id
+      });
+
+      modal.style.display = 'none';
+      confirmationMsg.style.display = 'block';
+
+    } catch (error) {
+      console.error("Error saving appointment:", error);
+      errorMessage.textContent = 'Error: ' + error.message;
+      errorMessage.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+      loadingSpinner.style.display = 'none';
+    }
+  });
+
+  // Toggle therapist contact info
+  document.getElementById('contactTherapistLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    const contactDiv = document.getElementById('therapistContact');
+    contactDiv.style.display = contactDiv.style.display === "none" ? "block" : "none";
+  });
+
+  // ✅ Handle Upcoming Sessions
+  upcomingLink.addEventListener('click', async function (e) {
+    e.preventDefault();
+    const user = auth.currentUser;
+    upcomingContainer.innerHTML = "Loading your upcoming sessions...";
+
+    if (!user) {
+      upcomingContainer.innerHTML = "Please log in to see your sessions.";
+      return;
+    }
+
+    try {
+      const snapshot = await db.collection("appointments")
+        .where("userId", "==", user.uid)
+        .get();
+
+      const today = new Date();
+      let html = "<ul>";
+
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        const sessionDateTime = new Date(`${data.date}T${data.time}`);
+        if (sessionDateTime >= today) {
+          html += `
+            <li>
+              <strong>Type:</strong> ${data.type} <br>
+              <strong>Date:</strong> ${data.date} <br>
+              <strong>Time:</strong> ${data.time} <br>
+              <strong>Status:</strong> ${data.status} <br>
+              <strong>Notes:</strong> ${data.notes || 'N/A'}
+            </li><br>`;
+        }
+      });
+
+      html += "</ul>";
+      upcomingContainer.innerHTML = html || "You have no upcoming sessions.";
+
+    } catch (err) {
+      console.error("Error fetching sessions:", err);
+      upcomingContainer.innerHTML = "Error loading sessions.";
+    }
+  });
+</script>
+    <script type="module" src="./upcomingSessions.js"></script>
+
+</body>
+</html>

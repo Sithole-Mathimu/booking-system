@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mikhongelo Social Work Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" src="firebase.js"></script>
+  <style>
+    :root {
+      --primary: #5d7b8a;
+      --secondary: #e8b4b8;
+      --accent: #a49393;
+      --light: #f9f5f0;
+      --dark: #2d3748;
+      --success: #4a8b5e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      background-color: var(--light);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(93, 123, 138, 0.8), rgba(93, 123, 138, 0.8)), 
+                  url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      min-height: 80vh;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 0 5%;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-fill {
+      background-color: var(--secondary);
+      color: var(--dark);
+    }
+
+    .btn-fill:hover {
+      background-color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 800px;
+      padding-bottom: 5rem;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: white;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    /* Features Section */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 5rem 5%;
+      background-color: white;
+    }
+
+    .feature {
+      background-color: var(--light);
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-10px);
+    }
+
+    .feature h2 {
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .feature h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background-color: var(--secondary);
+    }
+
+    .feature ul {
+      list-style: none;
+    }
+
+    .feature li {
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .feature li::before {
+      content: '•';
+      color: var(--secondary);
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+    }
+
+    .feature a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .feature a:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      background-color: var(--primary);
+      color: white;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content {
+        text-align: center;
+        align-items: center;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feature {
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .feature:nth-child(1) { animation-delay: 0.1s; }
+    .feature:nth-child(2) { animation-delay: 0.3s; }
+    .feature:nth-child(3) { animation-delay: 0.5s; }
+
+    /* Testimonials would be a nice addition */
+    .testimonials {
+      background-color: var(--primary);
+      color: white;
+      padding: 5rem 5%;
+      text-align: center;
+    }
+
+    .testimonial-card {
+      background-color: white;
+      color: var(--dark);
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="navbar">
+      <div class="logo">Mikhongelo Social Work Services</div>
+      <div class="nav-buttons">
+        <a href="login.html" class="btn btn-fill">Booking</a>
+        <a href="contact.html" class="btn btn-fill">Learn More</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Your Journey to Healing Starts Here</h1>
+      <p>Professional, compassionate counseling services in a safe and confidential environment. 
+        Let us help you navigate life's challenges and find your path to wellness.</p>
+    </div>
+  </header>
+
+  <section class="features">
+    <div class="feature">
+      <h2>Our Services</h2>
+      <ul>
+        <li>Individual, couple, family and group counselling</li>
+        <li>Stress, anger, and anxiety management</li>
+        <li>Trauma counselling and PTSD support</li>
+        <li>Pre-and Post marriage counselling</li>
+        <li>Parenting skills and family mediation</li>
+        <li>Divorce support and co-parenting plans</li>
+        <li>Play therapy for children</li>
+        <li>Grief and bereavement counselling</li>
+        <li>HIV/AIDS and TB support programs</li>
+        <li>Substance abuse counseling and referrals</li>
+        <li>Gender-based violence support</li>
+        <li>Employee wellness programs</li>
+        <li>Behavioral therapy for all ages</li>
+      </ul>
+    </div>
+
+    <div class="feature">
+      <h2>Contact Us</h2>
+      <p>Email: <a href='mailto:MikhongeloSWS@outlook.com'>MikhongeloSWS@outlook.com</a></p>
+      <p><strong>Ms Euginia Maundla</strong></p>
+      <p>Tel: 065 880 0153</p>
+      <p>011 897 3205</p>
+      <div style="margin-top: 2rem;">
+        <h3>Office Hours</h3>
+        <p>Monday - Friday: 8:30 AM - 5:00 PM</p>
+        <p>Saturday: 9:00 AM - 1:00 PM</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <h2>Our Location</h2>
+      <p>11 Outeniqua Road,<br>
+         Modder East,<br>
+         Springs 1556<br>
+         Eastvale Shopping Center</p>
+      <p><strong>Inside the Doctor's Surgery</strong></p>
+      <div style="margin-top: 2rem;">
+        <h3>Why Choose Us?</h3>
+        <p>• Confidential and non-judgmental</p>
+        <p>• Culturally sensitive approach</p>
+        <p>• Affordable rates</p>
+        <p>• Medical aid accepted</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2 style="margin-bottom: 2rem;">What Our Clients Say</h2>
+    <div class="testimonial-card">
+      <p>"Ms. Maundla helped me through the most difficult time in my life. Her compassionate approach 
+        and professional guidance gave me the tools to rebuild my life after trauma."</p>
+      <p style="margin-top: 1rem; font-weight: 500;">- Thandi M., Client since 2022</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Mikhongelo Social Work Services. All rights reserved.</p>
+    <p style="margin-top: 0.5rem;">Professional counseling services in Springs, Gauteng</p>
+  </footer>
+
+</body>
+</html>

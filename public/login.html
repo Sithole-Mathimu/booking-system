@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb); /* Soothing gradient */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+    }
+
+    .login-container {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 420px;
+      margin: 1rem;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 1.75rem;
+      color: #355c7d;
+      font-size: 1.85rem;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      color: #4a5568;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background-color: #f8fafc;
+    }
+
+    input:focus {
+      border-color: #74b9ff;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(116, 185, 255, 0.3);
+      background-color: #fff;
+    }
+
+    .password-wrapper {
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+
+    .password-wrapper input {
+      padding-right: 3rem;
+    }
+
+    .password-wrapper span {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: #718096;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease;
+    }
+
+    .password-wrapper span:hover {
+      color: #4a5568;
+    }
+
+    .forgot-password {
+      text-align: right;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .forgot-password a {
+      text-decoration: none;
+      color: #00a3d9;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .forgot-password a:hover {
+      color: #0077a3;
+      text-decoration: underline;
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .login-button:hover {
+      background: linear-gradient(to right, #00b4e6, #0066cc);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 198, 255, 0.2);
+    }
+
+    .login-button:active {
+      transform: translateY(0);
+    }
+
+    .messageDiv {
+      display: none;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-weight: 500;
+      text-align: center;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Login for Booking</h2>
+  <form id="login-form">
+    <div id="loginMessage" class="messageDiv"></div>
+
+    <label for="username">Email</label>
+    <input type="text" id="username" placeholder="Enter your email" required />
+
+    <label for="password">Password</label>
+    <div class="password-wrapper">
+      <input type="password" id="password" placeholder="Enter your password" required />
+      <span id="togglePassword">👁️</span>
+    </div>
+
+    <div class="forgot-password">
+      <a href="reset.html">Forgot Password?</a>
+    </div>
+
+    <button type="submit" id="submitLogin" class="login-button">Login</button>
+
+    <div class="button-group">
+      <a href="signup.html" class="login-button" style="background: #a29bfe;">Sign Up</a>
+      <a href="homepage.html" class="login-button" style="background: #74b9ff;">Back</a>
+      <a href="https://www.google.com" class="login-button" style="background: #ff7675;">Exit</a>
+    </div>
+  </form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD7fp0BvVvXR-vzdgcI3cC1Iu2f7l6om58",
+    authDomain: "mokhongelologin.firebaseapp.com",
+    projectId: "mokhongelologin",
+    storageBucket: "mokhongelologin.appspot.com",
+    messagingSenderId: "1050750406409",
+    appId: "1:1050750406409:web:2886e7a9eda02a85c20dd8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const loginBtn = document.getElementById('submitLogin');
+  const messageDiv = document.getElementById('loginMessage');
+
+  loginBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    signInWithEmailAndPassword(auth, email, password)
+      .then(() => {
+        messageDiv.textContent = '✅ Login successful!';
+        messageDiv.style.display = 'block';
+        messageDiv.style.backgroundColor = '#4BB543';
+        messageDiv.style.color = 'white';
+        setTimeout(() => {
+          window.location.href = 'home.html';
+        }, 1000);
+      })
+      .catch((error) => {
+        messageDiv.textContent = '❌ ' + error.message;
+        messageDiv.style.display = 'block';
+        messageDiv.style.backgroundColor = '#FF3B30';
+        messageDiv.style.color = 'white';
+      });
+  });
+
+  // Toggle password visibility
+  const togglePassword = document.getElementById('togglePassword');
+  const passwordInput = document.getElementById('password');
+  togglePassword.addEventListener('click', () => {
+    passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+  });
+</script>
+
+</body>
+</html>
